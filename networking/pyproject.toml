@@ -1,0 +1,14 @@
+[project]
+name = "networking"
+version = "0.1.4"
+authors = [{ name = "zl66xyz" }]
+description = """Lets mods pass messages between the players of a co-op session. Commander uses it for the features which need the host's help, such as teleporting when you have joined somebody else's game.
+Ported from the Willow SDK's built-in networking module, following bl-sdk/oak-mod-manager#58.
+<b>Everyone in the session needs this for it to work.</b>"""
+license = { file = "LICENSE" }
+
+[tool.sdkmod]
+name = "Networking"
+mod_type = "Library"
+supported_games = ["BL3"]
+coop_support = "RequiresAllPlayers"

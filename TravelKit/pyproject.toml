@@ -1,0 +1,14 @@
+[project]
+name = "TravelKit"
+version = "1.0.1"
+authors = [{ name = "zl66xyz" }, { name = "Yeti" }]
+description = """Two ways to get around, in one place: teleport to the waypoint on your map, and summon a vehicle at your feet.
+Both also work when you have joined somebody else's game - the host does it for you. The host needs this mod and the Networking mod as well."""
+
+[tool.sdkmod]
+name = "Travel Kit"
+version = "1.0.1"
+license = {name = "GPL3", url = "https://choosealicense.com/licenses/gpl-3.0/"}
+download = ""
+supported_games = ["BL3"]
+coop_support = "RequiresAllPlayers"
