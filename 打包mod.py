@@ -10,7 +10,7 @@
 # - 包内时间戳写死 1980-01-01，同样的源码在哪台机器上打出来字节都一样
 #
 # 生成块：<!-- gen:名字 -->…<!-- /gen --> 之间（PowerShell 模板里是 # gen:名字 … # /gen）是本脚本写的，别手改。
-# 发到线上的文件里不留标记。顺序有讲究：安装脚本里写着三个文件的哈希 → 说明里写着脚本自己的哈希 → 压缩包里是这两份。
+# 发到线上的文件里不留标记。顺序有讲究：安装脚本里写着每个下载文件的哈希 → 说明里写着脚本自己的哈希 → 压缩包里是这两份。
 import hashlib, html, io, os, re, sys, tomllib, zipfile
 
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace')
@@ -24,9 +24,14 @@ AI_SRC = os.path.join(HERE, '..', 'ai-install', 'bl3-travelkit-install')    # �
 AI_DIR = os.path.join(SITE, 'mods', 'ai', 'bl3-travelkit-install')          # 渲染后放在这里, 再打成一个 zip
 AI_ZIP = os.path.join(SITE, 'mods', 'ai', 'bl3-travelkit-install.zip')
 AI_URL = SITE_URL + '/mods/ai/bl3-travelkit-install'
-PROMPT_HEAD = ('请帮我把无主之地3的 Travel Kit 和 Networking 两个 mod 装到这台电脑的游戏里。'
+PROMPT_HEAD = ('请帮我把无主之地3的 Travel Kit、Cheat Kit、Chest Radar 和 Networking 装到这台电脑的游戏里。'
                '下面是写给 AI 的安装说明，请完整读完再动手，一步一步做；每一步做完用一两句话告诉我结果。\n\n---\n\n')
-DESC = {'TravelKit': 'F7 传送到地图上的图钉，F6 召唤载具', 'networking': '联机支持库'}
+DESC = {
+    'TravelKit': 'F7 传送到地图上的图钉，F6 召唤载具',
+    'CheatKit': '加钱、加铱金，解锁栏位、升级 SDU、解锁全部载具和部件',
+    'ChestRadar': '把附近还没开过的红箱标在小地图和区域地图上',
+    'networking': '联机支持库',
+}
 
 # SDK 是所有 mod 的前置。不自己打包，只核对和官方发布包一字不差
 # https://github.com/bl-sdk/oak-mod-manager/releases/tag/v1.11
@@ -159,7 +164,7 @@ def size_text(n):
 
 
 def items(mods, sdk):
-    """三个下载文件排成一队: SDK 在前(它是前提), 后面是各 mod。每项带名字、版本、说明、哈希和线上地址"""
+    """下载文件排成一队: SDK 在前(它是前提), 后面是各 mod。每项带名字、版本、说明、哈希和线上地址"""
     out = [dict(file=SDK['file'], version=SDK['version'],
                 what=f"Python SDK v{SDK['version']}，官方安装包的原样副本，所有 mod 的前提", sha=sdk['sha'])]
     for mod, d in mods.items():

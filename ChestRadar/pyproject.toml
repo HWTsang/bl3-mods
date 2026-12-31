@@ -1,0 +1,11 @@
+[project]
+name = "ChestRadar"
+version = "0.3.3"
+authors = [{ name = "zl66" }]
+description = "Marks every red chest around on the minimap and the zone map, until it is opened. Also carries the probes that read the game's chests and map icons."
+
+[tool.sdkmod]
+name = "Chest Radar"
+license = {name = "GPL3", url = "https://choosealicense.com/licenses/gpl-3.0/"}
+supported_games = ["BL3"]
+version = "0.3.3"

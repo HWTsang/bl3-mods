@@ -1,0 +1,14 @@
+[project]
+name = "CheatKit"
+version = "1.2.0"
+authors = [{ name = "zl66xyz" }]
+description = """On demand: money and eridium at the press of a button, in amounts you pick; weapon slots 3 and 4, the class mod and artifact slots without waiting for the story; backpack, bank, lost loot and ammo SDUs a level at a time, or all at once; every vehicle and part unlocked.
+When you have joined somebody else's game, slots and SDUs are done by the host, so the host needs this mod as well - money and vehicle unlocks do not."""
+
+[tool.sdkmod]
+name = "Cheat Kit"
+version = "1.2.0"
+license = {name = "GPL3", url = "https://choosealicense.com/licenses/gpl-3.0/"}
+download = ""
+supported_games = ["BL3"]
+coop_support = "RequiresAllPlayers"
